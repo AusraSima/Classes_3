@@ -9,7 +9,5 @@ namespace Classes_3
 		public int Age { get; set; }
 		public string City { get; set; }
 		public DateOnly Birthdate { get; set; }
-		public int AgeCalculated { get; set; }
-
 	}
 }
