@@ -8,15 +8,15 @@
                 Įrašykite reikšmes į naujai sukurtą lauką iš failo. */
 
 			var filePath = "person.txt";
-			WriteToFile(filePath);
+			//WriteToFile(filePath);
 
 			//  2.Padarykite Age išskaičiuojama iš Birthdate lauko.
 
-			WriteToFileWithAgeCalculated(filePath);
+			//WriteToFileWithAgeCalculated(filePath);
 
 			//  3.Padaryti galimybe rikiuoti pagal kelis stulpelius vienu metu.
 
-			OrderBySelection(filePath);
+			//OrderBySelection(filePath);
 
 			//  4.Padaryti galimybe filtruoti pagal kelis stulpelius vienu metu. 
 
@@ -95,6 +95,18 @@
 			DateOnly birthDate = ReadDate();
 
 			var person = ReadFromFile(filePath);
+			if (string.IsNullOrEmpty(firstName)
+				&& string.IsNullOrEmpty(lastName)
+				&& age == 0
+				&& string.IsNullOrEmpty(city)
+				&& birthDate == default)
+			{
+				foreach (var p in person)
+				{
+					PrintPerson(p);
+				}
+				return;
+			}
 			var newPerson = person
 				.Where(p => p.FirstName == firstName ||
 				p.LastName == lastName ||
@@ -131,22 +143,22 @@
 			}
 		}
 
-		public static void WriteToFileWithAgeCalculated(string filePath)
-		{
-			using (var writer = new StreamWriter(filePath, true))
-			{
-				Person person = new Person();
-				var line = CreatePersonWithAgeCalculated(person);
-				writer.WriteLine($"{line.FirstName} {line.LastName} {line.Age} {line.City} {line.Birthdate}");
-			}
-		}
+		//public static void WriteToFileWithAgeCalculated(string filePath)
+		//{
+		//	using (var writer = new StreamWriter(filePath, true))
+		//	{
+		//		Person person = new Person();
+		//		var line = CreatePersonWithAgeCalculated(person);
+		//		writer.WriteLine($"{line.FirstName} {line.LastName} {line.Age} {line.City} {line.Birthdate}");
+		//	}
+		//}
 
 		public static void WriteToFile(string filePath)
 		{
 			using (var writer = new StreamWriter(filePath, true))
 			{
 				Person person = new Person();
-				var line = CreatePerson();
+				var line = AddPerson();
 				writer.WriteLine($"{line.FirstName} {line.LastName} {line.Age} {line.City} {line.Birthdate}");
 			}
 		}
@@ -165,33 +177,17 @@
 			return age;
 		}
 
-		public static Person CreatePersonWithAgeCalculated(Person person)
+		public static Person AddPerson()
 		{
-			Console.WriteLine("Enter first name");
-			person.FirstName = Console.ReadLine();
-			Console.WriteLine("Enter last name");
-			person.LastName = Console.ReadLine();
-			Console.WriteLine("Enter city");
-			person.City = Console.ReadLine();
-			Console.WriteLine("Enter birthdate");
-			person.Birthdate = DateOnly.Parse(Console.ReadLine());
-			person.Age = CalculateAge(person);
-			return person;
-		}
-
-		public static Person CreatePerson()
-		{
-			var person = new Person();
-			Console.WriteLine("Enter first name");
-			person.FirstName = Console.ReadLine();
-			Console.WriteLine("Enter last name");
-			person.LastName = Console.ReadLine();
-			Console.WriteLine("Enter age");
-			person.Age = int.Parse(Console.ReadLine());
-			Console.WriteLine("Enter city");
-			person.City = Console.ReadLine();
-			Console.WriteLine("Enter birthdate");
-			person.Birthdate = DateOnly.Parse(Console.ReadLine());
+			Person person = PersonCreator.Create();
+			while (true)
+			{
+				Console.WriteLine("Do you want to add another  person ? (yes/no)");
+				string input = Console.ReadLine();
+				if (input.ToLower() == "no")
+					break;
+				person = PersonCreator.Create();
+			}
 			return person;
 		}
 
